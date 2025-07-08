@@ -1,0 +1,11 @@
+# FindingExcellence Mac Version Requirements
+# Python 3.13+ required
+
+pandas>=1.5.0
+openpyxl>=3.0.0
+tkcalendar>=1.6.0
+xlrd>=2.0.0
+pyinstaller>=5.0.0
+
+# Mac-specific packages
+py2app>=0.28.0
