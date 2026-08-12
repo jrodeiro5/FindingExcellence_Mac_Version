@@ -1,0 +1,44 @@
+topics:
+  - slug: concepts
+    title: Concepts
+    description: Core vocabulary and mental models for this codebase
+    parents: []
+  - slug: architecture
+    title: Architecture
+    description: System architecture, entrypoints, and runtime behavior
+    parents: []
+  - slug: application
+    title: Application
+    description: Application entry, initialization, and lifecycle
+    parents:
+      - architecture
+  - slug: ui
+    title: User Interface
+    description: UI components, panels, and user interaction
+    parents:
+      - architecture
+  - slug: search
+    title: Search
+    description: File and content search algorithms and coordination
+    parents:
+      - architecture
+  - slug: mac
+    title: Mac Integration
+    description: macOS-specific features, native styling, and platform integration
+    parents:
+      - architecture
+  - slug: build
+    title: Build System
+    description: Build automation, bundling, and distribution
+    parents:
+      - architecture
+  - slug: persistence
+    title: Persistence
+    description: Configuration storage and data management
+    parents:
+      - architecture
+  - slug: export
+    title: Export
+    description: Result export to CSV and text formats
+    parents:
+      - architecture

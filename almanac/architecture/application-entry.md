@@ -1,0 +1,70 @@
+---
+title: Main
+topics: [architecture, application]
+sources:
+  - id: main_py
+    type: file
+    path: main.py
+  - id: ui_main_window_py
+    type: file
+    path: ui/main_window.py
+---
+
+
+# Application Entry
+
+The application entry point in `main.py` [@main_py] handles environment initialization,
+logging setup, and Tkinter window creation with Mac-specific attributes.
+
+## Initialization Flow
+
+The `main()` function in [@main_py] executes in this order:
+
+1. `setup_mac_environment()` configures platform-specific behavior
+2. `setup_logging()` initializes the application logger
+3. Tkinter root window is created with Mac-specific styling
+4. `ExcelFinderApp` is instantiated with the root window
+5. Mac-style menu bar is constructed
+6. Main event loop starts
+
+## Mac Environment Setup
+
+The `setup_mac_environment()` function handles platform-specific initialization:
+
+- Sets `TK_SILENCE_DEPRECATION=1` to suppress Tkinter deprecation warnings
+- When running as a frozen bundle (`sys.frozen`), changes the working directory
+  to the application bundle directory
+
+## Window Configuration
+
+The main window is configured with Mac-specific attributes:
+
+- Retina display scaling via `tk.call('tk', 'scaling', 2.0)`
+- Native Mac window style using `::tk::unsupported::MacWindowStyle`
+- Minimum window size of 800x600
+- Centered on screen based on screen dimensions
+
+## Menu Bar
+
+On macOS, a native-style menu bar is created with:
+
+- **FindingExcellence menu**: About dialog and Quit (Cmd+Q)
+- **File menu**: New Search (Cmd+N) and Export Results (Cmd+E)
+- **Edit menu**: Copy (Cmd+C) and Select All (Cmd+A)
+- **View menu**: Refresh (Cmd+R)
+
+Keyboard shortcuts are bound to both the menu commands and direct key bindings.
+
+## Error Handling
+
+The application wraps initialization in try/except blocks as defined in [@main_py]:
+
+- Initialization errors show a dialog with the error message and log file path
+- Fatal errors display a message box with the error and log location
+- All errors are logged with full tracebacks
+
+## Key Files
+
+- `main.py` [@main_py] — Application entry point, environment setup, window creation
+- `ui/main_window.py` [@ui_main_window_py] — `ExcelFinderApp` class, the main application window
+
