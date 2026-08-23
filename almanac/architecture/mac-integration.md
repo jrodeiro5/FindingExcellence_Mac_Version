@@ -1,5 +1,5 @@
 ---
-title: Build Resources Info Plist
+title: Mac Integration
 topics: [architecture, mac]
 sources:
   - id: build_resources_info_plist
@@ -57,7 +57,7 @@ folders.
 
 ## Native Window Styling
 
-The application uses Tkinter's Mac-specific window attributes as implemented in [@main_py] and [@ui_main_window_py]:
+The application uses Tkinter's Mac-specific window attributes as implemented in [@main_py] and [@ui_main_window_py], tying together launch-time setup (see [Application Entry](../architecture/application-entry)) and UI-layer styling (see [UI Architecture](../architecture/ui-architecture)):
 
 - `::tk::unsupported::MacWindowStyle` with `documentProc` style for main
   window and dialog windows

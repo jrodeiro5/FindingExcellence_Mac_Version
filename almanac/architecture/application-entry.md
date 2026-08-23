@@ -1,5 +1,5 @@
 ---
-title: Main
+title: Application Entry
 topics: [architecture, application]
 sources:
   - id: main_py
@@ -23,13 +23,13 @@ The `main()` function in [@main_py] executes in this order:
 1. `setup_mac_environment()` configures platform-specific behavior
 2. `setup_logging()` initializes the application logger
 3. Tkinter root window is created with Mac-specific styling
-4. `ExcelFinderApp` is instantiated with the root window
+4. `ExcelFinderApp` is instantiated with the root window (see [UI Architecture](../architecture/ui-architecture))
 5. Mac-style menu bar is constructed
 6. Main event loop starts
 
 ## Mac Environment Setup
 
-The `setup_mac_environment()` function handles platform-specific initialization:
+The `setup_mac_environment()` function handles platform-specific initialization (see [Mac Integration](../architecture/mac-integration)):
 
 - Sets `TK_SILENCE_DEPRECATION=1` to suppress Tkinter deprecation warnings
 - When running as a frozen bundle (`sys.frozen`), changes the working directory

@@ -1,5 +1,5 @@
 ---
-title: Core File Search
+title: Search Engine
 topics: [architecture, search]
 sources:
   - id: core_file_search_py
@@ -26,7 +26,7 @@ optimizations.
 
 ### Default Search Paths
 
-On macOS, the default search paths include:
+On macOS, the default search paths include: (see also [Configuration](../architecture/configuration) for how these paths are persisted and retrieved)
 
 - `~/Documents`
 - `~/Downloads`
@@ -97,7 +97,7 @@ The `diagnose_excel_file()` method implements a fallback chain:
 
 ### Content Search
 
-The `search_content()` method:
+Content search is invoked from the UI layer (see [UI Architecture](../architecture/ui-architecture)). The `search_content()` method:
 
 1. Opens the file using `diagnose_excel_file()`
 2. Iterates through all cells in all sheets

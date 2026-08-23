@@ -1,5 +1,5 @@
 ---
-title: Build Sh
+title: Build System
 topics: [architecture, build]
 sources:
   - id: build_sh
@@ -37,7 +37,7 @@ The `build_resources/build.sh` [@build_sh] script in [@build_sh] automates the e
 
 The `FindingExcellence.spec` file configures PyInstaller with:
 
-- Application entry point: `main.py`
+- Application entry point: `main.py` (see [Application Entry](../architecture/application-entry))
 - Hidden imports for core modules
 - Data files and resources
 - Mac-specific bundle settings

@@ -1,5 +1,5 @@
 ---
-title: Utils Export
+title: Export
 topics: [architecture, export]
 sources:
   - id: utils_export_py
@@ -38,7 +38,8 @@ The `ExportManager` class in [@utils_export_py] provides two export methods:
 ## Default Export Path
 
 On macOS, the default export directory is `~/Downloads`. On other platforms,
-it's the current working directory.
+it's the current working directory. Export is invoked from the results panel in
+[UI Architecture](../architecture/ui-architecture).
 
 ## Key Files
 

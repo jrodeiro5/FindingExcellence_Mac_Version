@@ -1,5 +1,5 @@
 ---
-title: Ui Main Window
+title: UI Architecture
 topics: [architecture, ui]
 sources:
   - id: ui_main_window_py
@@ -35,8 +35,8 @@ The application uses a three-panel layout as defined in [@ui_search_panel_py], [
 1. **SearchPanel** — Handles user input for search criteria (keywords, paths,
    date ranges, filters)
 2. **ResultsPanel** — Displays search results in a Treeview with sorting,
-   filtering, and context menus
-3. **ContentSearchPanel** — Enables content search within selected files
+   filtering, and context menus; results can be exported (see [Export](../architecture/export))
+3. **ContentSearchPanel** — Enables content search within selected files (see [Search Engine](../architecture/search-engine))
 
 ## Communication Pattern
 
@@ -57,14 +57,14 @@ Each panel receives callbacks for its specific actions:
 The `ExcelFinderApp` class in [@ui_main_window_py] serves as the main application
 window and orchestrates all panels:
 
-- Initializes `ConfigManager` for persistent settings
+- Initializes `ConfigManager` for persistent settings (see [Configuration](../architecture/configuration))
 - Creates and manages the three panels
 - Handles window lifecycle (close, minimize, fullscreen)
 - Manages Mac-specific window attributes and keyboard shortcuts
 
 ## Mac-Specific UI Features
 
-The UI layer implements several Mac-specific behaviors:
+The UI layer implements several Mac-specific behaviors (see [Mac Integration](../architecture/mac-integration)):
 
 - **Native fonts**: SF Pro Display, SF Pro Text, SF Mono on macOS
 - **Window styling**: Native Mac window style via Tkinter calls
