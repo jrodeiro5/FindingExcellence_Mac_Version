@@ -1,5 +1,5 @@
 ---
-title: Core Config Manager
+title: Configuration
 topics: [architecture, persistence]
 sources:
   - id: core_config_manager_py
