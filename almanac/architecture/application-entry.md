@@ -8,6 +8,9 @@ sources:
   - id: ui_main_window_py
     type: file
     path: ui/main_window.py
+  - id: logging_setup_py
+    type: file
+    path: utils/logging_setup.py
 ---
 
 
@@ -34,6 +37,20 @@ The `setup_mac_environment()` function handles platform-specific initialization 
 - Sets `TK_SILENCE_DEPRECATION=1` to suppress Tkinter deprecation warnings
 - When running as a frozen bundle (`sys.frozen`), changes the working directory
   to the application bundle directory
+
+## Logging
+
+`setup_logging()` runs second in the initialization flow and writes logs to a
+Mac-specific location ([logging_setup.py](../../utils/logging_setup.py)) [@logging_setup_py]:
+
+```
+~/Library/Application Support/FindingExcellence/Logs/finding_excellence.log
+```
+
+On non-Mac platforms it falls back to the current working directory. The logger
+writes to both the file and the console. The log file location differs from the
+configuration file ([Configuration](../architecture/configuration)), which lives
+at `~/Library/Application Support/FindingExcellence/finding_excellence_config.json`.
 
 ## Window Configuration
 
@@ -67,4 +84,3 @@ The application wraps initialization in try/except blocks as defined in [@main_p
 
 - `main.py` [@main_py] — Application entry point, environment setup, window creation
 - `ui/main_window.py` [@ui_main_window_py] — `ExcelFinderApp` class, the main application window
-
