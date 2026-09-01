@@ -37,8 +37,11 @@ Use normal Markdown links between pages. Put file evidence in `sources:`.
 ## Architecture
 
 The application is a Mac-native Tkinter desktop app that searches Excel files
-by filename and content. The architecture pages explain the system:
+by filename and content. See the [Architecture Hub](architecture) for reading
+order and how the pages below connect. The architecture pages explain the
+system:
 
+- [Architecture Hub](architecture) — Reading order and how the pages below connect.
 - [Application Entry](architecture/application-entry) — How `main.py` initializes
   the application, handles Mac-specific environment setup, and launches the UI.
 - [UI Architecture](architecture/ui-architecture) — How the three-panel UI composes
@@ -52,4 +55,3 @@ by filename and content. The architecture pages explain the system:
 - [Configuration](architecture/configuration) — How `ConfigManager` stores settings
   in `~/Library/Application Support/FindingExcellence/`.
 - [Export](architecture/export) — How search results export to CSV or text formats.
-
