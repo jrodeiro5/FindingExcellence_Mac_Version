@@ -20,47 +20,63 @@ sources:
   - id: ui_keyboard_shortcuts_py
     type: file
     path: ui/keyboard_shortcuts.py
+  - id: ui_init_py
+    type: file
+    path: ui/__init__.py
 ---
 
 
 # UI Architecture
 
-The user interface is composed of three main panels that communicate through
-callback dictionaries. The `ExcelFinderApp` class orchestrates the UI components.
+The interface is built inline inside the `ExcelFinderApp` main window in
+`ui/main_window.py` [@ui_main_window_py]: a search frame, a results Treeview, a
+status bar, and a context menu. Three standalone panel classes — `SearchPanel`,
+`ResultsPanel`, and `ContentSearchPanel` — exist in the `ui/` package and
+communicate through callback dictionaries, but the running application does not
+instantiate or wire them in. This page explains how `ExcelFinderApp` composes
+the UI and where the panel classes fit (see [Application Entry](../architecture/application-entry))
+for where the window is created.
 
-## Panel Structure
+## Inline UI Construction
 
-The application uses a three-panel layout as defined in [@ui_search_panel_py], [@ui_results_panel_py], and [@ui_content_search_panel_py]:
+`ExcelFinderApp.__init__` in [@ui_main_window_py] creates a `ConfigManager`, then
+calls `setup_ui()`, `load_window_config()`, and `setup_mac_specific()`. The
+`setup_ui()` method composes the whole interface directly rather than composing
+panel objects:
 
-1. **SearchPanel** — Handles user input for search criteria (keywords, paths,
-   date ranges, filters)
-2. **ResultsPanel** — Displays search results in a Treeview with sorting,
-   filtering, and context menus; results can be exported (see [Export](../architecture/export))
-3. **ContentSearchPanel** — Enables content search within selected files (see [Search Engine](../architecture/search-engine))
+- a "Search Configuration" frame with a search-paths entry (with a browse
+  button), a keywords entry, a case-sensitive checkbox, and a Search button
+- a "Results" frame holding a `ttk.Treeview` (columns name/path/modified) with
+  scrollbars and a status bar
+- a results context menu (Open File, Reveal in Finder, Copy Path, Export
+  Results)
 
-## Communication Pattern
+`display_results()` inserts `(filename, display_path, modified)` tuples into the
+Treeview, converting absolute paths to a `~`-prefixed form on macOS. Window
+closing goes through `on_closing()`, which calls `save_window_config()` —
+persisting `window_geometry` and `case_sensitive` — before destroying the root.
 
-Panels communicate through callback dictionaries passed during initialization:
+## The Panel Classes (Defined but Not Wired In)
 
-```python
-SearchPanel(parent, config_manager, callbacks)
-```
-
-Each panel receives callbacks for its specific actions:
-
-- `SearchPanel` → `on_filename_search`, `on_cancel_search`
-- `ResultsPanel` → `on_result_selection_change`, `on_export_filename_results`
-- `ContentSearchPanel` → `on_content_search`
+`ui/search_panel.py` [@ui_search_panel_py], `ui/results_panel.py` [@ui_results_panel_py],
+and `ui/content_search_panel.py` [@ui_content_search_panel_py] define
+`SearchPanel`, `ResultsPanel`, and `ContentSearchPanel`. Each constructor takes
+a `callbacks` dictionary and drives behavior through named keys such as
+`on_filename_search`, `on_content_search`, `on_result_selection_change`, and
+`on_export_filename_results`. The classes are re-exported from `ui/__init__.py`
+[@ui_init_py], but `ExcelFinderApp` never instantiates them. The only remaining
+references are guarded no-ops in `keyboard_shortcuts.py` [@ui_keyboard_shortcuts_py]
+(for example `hasattr(self.app, 'search_panel')`), which read attributes that
+`ExcelFinderApp` does not expose.
 
 ## ExcelFinderApp
 
-The `ExcelFinderApp` class in [@ui_main_window_py] serves as the main application
-window and orchestrates all panels:
-
-- Initializes `ConfigManager` for persistent settings (see [Configuration](../architecture/configuration))
-- Creates and manages the three panels
-- Handles window lifecycle (close, minimize, fullscreen)
-- Manages Mac-specific window attributes and keyboard shortcuts
+`ExcelFinderApp` in [@ui_main_window_py] is the main window. It composes the UI
+inline (see [Mac Integration](../architecture/mac-integration) for platform
+styling), initializes `ConfigManager` for persistent settings (see
+[Configuration](../architecture/configuration)), and manages window closing via
+`on_closing()` (which persists `window_geometry` and `case_sensitive`). There is
+no fullscreen handling in the code.
 
 ## Mac-Specific UI Features
 
@@ -84,10 +100,10 @@ Both dialogs use Mac-specific window styling and keyboard shortcuts.
 
 ## Key Files
 
-- `ui/main_window.py` [@ui_main_window_py] — `ExcelFinderApp` class (main window)
-- `ui/search_panel.py` [@ui_search_panel_py] — `SearchPanel` class (search input)
-- `ui/results_panel.py` [@ui_results_panel_py] — `ResultsPanel` class (results display)
-- `ui/content_search_panel.py` [@ui_content_search_panel_py] — `ContentSearchPanel` class (content search)
+- `ui/main_window.py` [@ui_main_window_py] — `ExcelFinderApp` class; builds the UI inline
+- `ui/search_panel.py` [@ui_search_panel_py] — `SearchPanel` class (defined, not wired in)
+- `ui/results_panel.py` [@ui_results_panel_py] — `ResultsPanel` class (defined, not wired in)
+- `ui/content_search_panel.py` [@ui_content_search_panel_py] — `ContentSearchPanel` class (defined, not wired in)
 - `ui/dialogs.py` [@ui_dialogs_py] — `CalendarDialog` and `ContentResultsDialog` classes
-- `ui/keyboard_shortcuts.py` [@ui_keyboard_shortcuts_py] — `KeyboardShortcutsManager` class
-
+- `ui/keyboard_shortcuts.py` [@ui_keyboard_shortcuts_py] — `KeyboardShortcutsManager` (references the panels only through `hasattr` guards)
+- `ui/__init__.py` [@ui_init_py] — re-exports the three panel classes
