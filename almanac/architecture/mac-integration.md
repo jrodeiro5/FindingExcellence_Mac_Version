@@ -35,8 +35,10 @@ The `build_resources/Info.plist` [@build_resources_info_plist] file in [@build_r
 
 ### URL Scheme
 
-The app registers a custom URL scheme `findingexcellence://` for potential
-future integration with other applications.
+The app registers a custom URL scheme `findingexcellence` in
+`CFBundleURLSchemes`, so it can be invoked via `findingexcellence://` URIs for
+potential future integration with other applications. The registered scheme
+string is `findingexcellence` (not the full `://` URI).
 
 ### Exported Type Declaration
 
