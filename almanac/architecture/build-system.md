@@ -62,7 +62,7 @@ The `build_resources/requirements.txt` [@requirements_txt] file in [@requirement
 
 ## Makefile Targets
 
-The `Makefile` `[@Makefile]` [@Makefile] in [@Makefile] provides convenient build targets:
+The `Makefile` `[@Makefile] provides convenient build targets:
 
 - `make install` — Install dependencies and set up the project
 - `make run` — Run the application directly
@@ -86,4 +86,4 @@ The build process creates:
 - `build_resources/FindingExcellence.spec` — PyInstaller spec referenced by `build.sh` (not committed to the repository)
 - `build_resources/requirements.txt` [@requirements_txt] — Python dependencies
 - `setup.py` [@setup_py] — Alternative setup script
-- `Makefile` `[@Makefile]` [@Makefile] — Build automation
+- `Makefile` `[@Makefile] — Build automation

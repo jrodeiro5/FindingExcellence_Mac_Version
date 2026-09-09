@@ -14,6 +14,12 @@ sources:
   - id: ui_dialogs_py
     type: file
     path: ui/dialogs.py
+  - id: ui_results_panel_py
+    type: file
+    path: ui/results_panel.py
+  - id: ui_keyboard_shortcuts_py
+    type: file
+    path: ui/keyboard_shortcuts.py
 ---
 
 
@@ -68,11 +74,16 @@ The application uses Tkinter's Mac-specific window attributes as implemented in 
 
 ## Finder Integration
 
-The application integrates with Finder through mechanisms defined in [@ui_dialogs_py]:
+The running application (`ExcelFinderApp` in `ui/main_window.py`) integrates with Finder through:
 
 - **Reveal in Finder**: Uses `open -R <path>` to highlight files in Finder
-- **Get Info**: Uses AppleScript to open the Finder Get Info window
 - **Open File**: Uses `open <path>` to open files with their default application
+
+A **Get Info** menu item that opens the Finder information window via AppleScript
+(`osascript`) exists in `ui/results_panel.py` [@ui_results_panel_py]. `ResultsPanel`
+is one of the panel classes that is defined and re-exported in `ui/__init__.py`
+but never instantiated by `ExcelFinderApp`, so Get Info is not active in the
+running application.
 
 ## Path Handling
 
@@ -84,16 +95,23 @@ The application handles Mac-specific paths:
 
 ## Keyboard Shortcuts
 
-The application implements Mac-specific keyboard shortcuts:
+The running application binds the Command key directly in `ExcelFinderApp` (`ui/main_window.py`) and `main.py`:
 
-- Command key bindings for all major actions
-- Native Mac window management (Cmd+W to close, Cmd+Q to quit, Cmd+M to minimize)
-- F1 key shows keyboard shortcuts help
+- Cmd+Q — quit
+- Cmd+W — close window
+- Cmd+N — new search
+- Cmd+F — focus the search field
+
+Cmd+M (minimize) and F1 (keyboard-shortcuts help) exist only in
+`KeyboardShortcutsManager` (`ui/keyboard_shortcuts.py`), another class that is
+defined but never wired into `ExcelFinderApp`. Those shortcuts are not active in
+the running application.
 
 ## Key Files
 
 - `build_resources/Info.plist` [@build_resources_info_plist] — Application bundle metadata
-- `main.py` [@main_py] — Environment setup and window initialization
+- `main.py` [@main_py] — Application entry point, environment setup, window creation
 - `ui/main_window.py` [@ui_main_window_py] — Mac-specific window attributes and Finder integration
 - `ui/dialogs.py` [@ui_dialogs_py] — Mac-specific dialog styling
-
+- `ui/results_panel.py` [@ui_results_panel_py] — Get Info via AppleScript (defined, not wired in)
+- `ui/keyboard_shortcuts.py` [@ui_keyboard_shortcuts_py] — `KeyboardShortcutsManager` (Cmd+M, F1; defined, not wired in)

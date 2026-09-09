@@ -61,6 +61,12 @@ The main window is configured with Mac-specific attributes:
 - Minimum window size of 800x600
 - Centered on screen based on screen dimensions
 
+`main.py` sets Retina scaling to `2.0` early, but later resets it to `1.0`. The
+code labels this step "Enable full screen support", though it only changes
+scaling, not fullscreen state. `ExcelFinderApp.setup_mac_specific()` in
+`ui/main_window.py` resets scaling to `1.0` as well, so the effective Retina
+scaling of the running window is `1.0`.
+
 ## Menu Bar
 
 On macOS, a native-style menu bar is created with:
