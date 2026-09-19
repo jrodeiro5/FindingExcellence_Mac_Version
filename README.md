@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="FindingExcellence_Mac_Version" height="96"></p>
+
 # FindingExcellence - Mac Version
 
 A powerful tool for finding and searching content within Excel files in your Documents and Downloads folders on Mac OS.
