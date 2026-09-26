@@ -10,9 +10,8 @@ Reading order for the macOS app's architecture. Each page covers one system
 area; this page explains how the areas connect and in what order to read them.
 
 The app runs as one process. `main.py` configures the environment and launches
-the UI ([Application Entry](application-entry)); the UI composes three panels
-that drive a search ([UI Architecture](ui-architecture)); the panels call the
-core search modules ([Search Engine](search-engine)) and read their default
+the UI ([Application Entry](application-entry)); the UI composes its controls inline inside `ExcelFinderApp` and drives a search
+through the core search modules ([Search Engine](search-engine)), which read their
 search paths from [Configuration](configuration). Platform concerns — window
 styling, Info.plist metadata, Finder, and path handling — are covered by
 [Mac Integration](mac-integration). Results leave through [Export](export), and
@@ -22,8 +21,8 @@ the whole app is bundled and distributed by the [Build System](build-system).
 
 1. [Application Entry](application-entry) — where the process starts and the
    window is created.
-2. [UI Architecture](ui-architecture) — how the three panels communicate and
-   drive a search.
+2. [UI Architecture](ui-architecture) — how `ExcelFinderApp` composes the UI
+inline and why the three panel classes remain defined but not wired in.
 3. [Search Engine](search-engine) — how filename and content search run.
 4. [Configuration](configuration) — where settings and default search paths
    persist.
