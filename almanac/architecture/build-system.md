@@ -14,6 +14,9 @@ sources:
   - id: Makefile
     type: file
     path: Makefile
+  - id: setup_py2app_py
+    type: file
+    path: setup_py2app.py
 ---
 
 
@@ -49,6 +52,13 @@ PyInstaller fields — an application entry point (`main.py`, see
 modules, data files and resources, and Mac-specific bundle settings — but those
 specifics are not verifiable from committed evidence.
 
+## Alternative py2app Build
+
+`setup_py2app.py` [@setup_py2app_py] provides a second bundling path using
+py2app — the `py2app>=0.28.0` dependency listed in [Requirements](#requirements).
+It builds a `.app` bundle around `main.py` with the `resources/` data files,
+mirroring the structure PyInstaller produces. It is optional: `build.sh` uses
+PyInstaller, not this script.
 ## Requirements
 
 The `build_resources/requirements.txt` [@requirements_txt] file in [@requirements_txt] specifies dependencies:
