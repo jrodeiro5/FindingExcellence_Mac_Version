@@ -37,20 +37,14 @@ The `build_resources/build.sh` [@build_sh] script in [@build_sh] automates the e
 6. **Disk image** — Creates a `.dmg` file using `hdiutil` (optional)
 
 > `build.sh` invokes `PyInstaller FindingExcellence.spec`, but that spec file is
-> not committed to the repository. `build_resources/` currently contains only
-> `Info.plist`, `build.sh`, and `requirements.txt`; building the `.app`
-> therefore requires a `FindingExcellence.spec` to be present.
-
-## PyInstaller Configuration
-
-`build.sh` invokes `PyInstaller FindingExcellence.spec`, but that spec file is
-not committed to the repository and its contents are not recoverable from it:
-the file is absent from git history, and `build.sh` only names the file
-without revealing its contents. The spec is expected to follow standard
-PyInstaller fields — an application entry point (`main.py`, see
-[Application Entry](../architecture/application-entry)), hidden imports for core
-modules, data files and resources, and Mac-specific bundle settings — but those
-specifics are not verifiable from committed evidence.
+> not committed to the repository — `build_resources/` currently contains only
+> `Info.plist`, `build.sh`, and `requirements.txt`. The spec is absent from git
+> history and `build.sh` only names the file, so its contents are not
+> recoverable from committed evidence. The spec is expected to follow standard
+> PyInstaller fields — an application entry point (`main.py`, see
+> [Application Entry](../architecture/application-entry)), hidden imports for
+> core modules, data files and resources, and Mac-specific bundle settings — but
+> those specifics are not verifiable from the repository.
 
 ## Alternative py2app Build
 
