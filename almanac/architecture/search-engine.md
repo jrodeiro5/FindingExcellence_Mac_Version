@@ -26,7 +26,7 @@ optimizations.
 
 ### Default Search Paths
 
-On macOS, the default search paths include: (see also [Configuration](../architecture/configuration) for how these paths are persisted and retrieved)
+On macOS, the default search paths (see also [Configuration](../architecture/configuration) for how these paths are persisted and retrieved) include:
 
 - `~/Documents`
 - `~/Downloads`

@@ -27,7 +27,7 @@ additional tools for creating disk images and distribution packages.
 
 ## Build Process
 
-The `build_resources/build.sh` [@build_sh] script in [@build_sh] automates the entire build process:
+The `build_resources/build.sh` [@build_sh] script automates the entire build process:
 
 1. **Environment check** — Verifies Python 3.13+ is available
 2. **Dependency installation** — Installs required packages from `requirements.txt`

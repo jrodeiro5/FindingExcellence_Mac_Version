@@ -1,6 +1,6 @@
 ---
 title: CodeAlmanac Wiki
-topics: [architecture]
+topics: [wiki]
 sources: []
 ---
 

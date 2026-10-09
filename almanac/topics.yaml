@@ -1,4 +1,8 @@
 topics:
+  - slug: wiki
+    title: Wiki
+    description: The wiki's own structure, conventions, and navigation for this repository
+    parents: []
   - slug: architecture
     title: Architecture
     description: System architecture, entrypoints, and runtime behavior
