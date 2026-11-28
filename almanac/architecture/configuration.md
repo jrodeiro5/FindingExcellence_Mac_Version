@@ -42,7 +42,8 @@ The default configuration includes:
 - `case_sensitive`: False
 - `max_workers`: 4
 - `log_level`: "INFO"
-- `default_search_paths`: [Documents, Downloads, Desktop]
+- `default_search_paths`: [Documents, Downloads, Desktop] — set only on macOS;
+  non-Mac default configs omit the key entirely
 
 ## Search Paths
 

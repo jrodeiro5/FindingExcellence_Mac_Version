@@ -29,7 +29,8 @@ additional tools for creating disk images and distribution packages.
 
 The `build_resources/build.sh` [@build_sh] script automates the entire build process:
 
-1. **Environment check** — Verifies Python 3.13+ is available
+1. **Environment check** — Verifies Python is available and warns if it is
+   below 3.13 (the warning does not stop the build)
 2. **Dependency installation** — Installs required packages from `requirements.txt`
 3. **Icon generation** — Converts SVG to `.icns` format using `rsvg-convert` and `iconutil`
 4. **PyInstaller build** — Creates the application bundle using `FindingExcellence.spec`
@@ -55,7 +56,7 @@ mirroring the structure PyInstaller produces. It is optional: `build.sh` uses
 PyInstaller, not this script.
 ## Requirements
 
-The `build_resources/requirements.txt` [@requirements_txt] file in [@requirements_txt] specifies dependencies:
+The `build_resources/requirements.txt` [@requirements_txt] file specifies dependencies:
 
 - `pandas>=1.5.0` — Excel file processing
 - `openpyxl>=3.0.0` — Excel file reading

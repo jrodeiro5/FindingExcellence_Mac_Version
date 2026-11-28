@@ -82,9 +82,14 @@ Keyboard shortcuts are bound to both the menu commands and direct key bindings.
 
 The application wraps initialization in try/except blocks as defined in [@main_py]:
 
-- Initialization errors show a dialog with the error message and log file path
-- Fatal errors display a message box with the error and log location
+- Initialization errors show a dialog with the error message and a log file path
+- Fatal errors display a message box with the error and a note to check the log
 - All errors are logged with full tracebacks
+
+The initialization-error dialog prints `os.path.abspath('finding_excellence.log')`,
+the CWD-relative log path — not the actual Mac log location
+(`~/Library/Application Support/FindingExcellence/Logs/finding_excellence.log`,
+see [Logging](#logging)). The dialog's path is therefore misleading on macOS.
 
 ## Key Files
 

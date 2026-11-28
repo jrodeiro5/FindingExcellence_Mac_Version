@@ -26,14 +26,22 @@ optimizations.
 
 ### Default Search Paths
 
-On macOS, the default search paths (see also [Configuration](../architecture/configuration) for how these paths are persisted and retrieved) include:
+`FileSearch.get_default_search_paths()` [@core_file_search_py] returns, on macOS:
 
 - `~/Documents`
 - `~/Downloads`
 - `~/Desktop`
-- `~/OneDrive` (if it exists)
-- `~/Dropbox` (if it exists)
-- `~/Google Drive` (if it exists)
+- `~/OneDrive`
+- `~/Dropbox`
+- `~/Google Drive`
+
+The list is not filtered by existence at return time; `search_by_filename()`
+drops paths that do not exist (with a warning) before walking. Note that the
+running application never calls this method: the UI seeds the search-paths
+entry from `ConfigManager.get_search_paths()`, which returns the configured
+`default_search_paths` or, when unset, only `~/Documents`, `~/Downloads`, and
+`~/Desktop` (see [Configuration](../architecture/configuration)). The six-path
+list is `FileSearch`'s own fallback, not the app's default.
 
 ### Search Algorithm
 
@@ -88,16 +96,25 @@ The `ExcelProcessor` class in [@core_excel_processor_py] handles reading and ana
 
 ### Reading Strategy
 
-The `diagnose_excel_file()` method implements a fallback chain:
+The `diagnose_excel_file()` method implements a fallback chain, but the chain
+depends on the extension:
 
-1. **pandas + openpyxl** — Primary method for `.xlsx`/`.xlsm` files
-2. **Direct openpyxl** — Fallback with `read_only=True, data_only=True, strict=False`
-3. **Text-based fallback** — Last resort for corrupted files, reads raw bytes
-   and wraps in a mock structure
+- **`.xls`** — single strategy: pandas with the `xlrd` engine
+  (`pd.read_excel(file_path, engine='xlrd', sheet_name=None)`). If it fails,
+  the file is reported as an error with no further fallback.
+- **`.xlsx`/`.xlsm`** — a three-step chain:
+  1. **pandas + openpyxl** — Primary method
+  2. **Direct openpyxl** — Fallback with `read_only=True, data_only=True, strict=False`
+  3. **Text-based fallback** — Last resort for corrupted files, reads raw bytes
+     and wraps in a mock structure
 
 ### Content Search
 
-Content search is invoked from the UI layer (see [UI Architecture](../architecture/ui-architecture)). The `search_content()` method:
+Content search is not invoked by the running application: `ExcelFinderApp` only
+calls `FileSearch.search_by_filename()`. `ContentSearch` is reachable only
+through the defined-but-unwired `ContentSearchPanel` (see
+[UI Architecture](../architecture/ui-architecture)) and through the core
+modules directly. The `search_content()` method:
 
 1. Opens the file using `diagnose_excel_file()`
 2. Iterates through all cells in all sheets

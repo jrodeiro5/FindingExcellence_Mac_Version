@@ -38,8 +38,10 @@ The `ExportManager` class in [@utils_export_py] provides two export methods:
 ## Default Export Path
 
 On macOS, the default export directory is `~/Downloads`. On other platforms,
-it's the current working directory. Export is invoked from the results panel in
-[UI Architecture](../architecture/ui-architecture).
+it's the current working directory. Export is invoked from the results context
+menu ("Export Results") in `ExcelFinderApp` (see [UI Architecture](../architecture/ui-architecture)).
+Only `export_filename_results()` is wired into the running application;
+`export_content_results()` exists in the module but has no live caller.
 
 ## Key Files
 
