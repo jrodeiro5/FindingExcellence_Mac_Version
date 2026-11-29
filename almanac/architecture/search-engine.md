@@ -11,6 +11,9 @@ sources:
   - id: core_excel_processor_py
     type: file
     path: core/excel_processor.py
+  - id: ui_content_search_panel_py
+    type: file
+    path: ui/content_search_panel.py
 ---
 
 
@@ -112,9 +115,11 @@ depends on the extension:
 
 Content search is not invoked by the running application: `ExcelFinderApp` only
 calls `FileSearch.search_by_filename()`. `ContentSearch` is reachable only
-through the defined-but-unwired `ContentSearchPanel` (see
-[UI Architecture](../architecture/ui-architecture)) and through the core
-modules directly. The `search_content()` method:
+through the core modules directly — the defined-but-unwired
+`ContentSearchPanel` (see [UI Architecture](../architecture/ui-architecture))
+never calls it either; it only fires an `on_content_search` callback
+[@ui_content_search_panel_py] that no live caller handles. The
+`search_content()` method:
 
 1. Opens the file using `diagnose_excel_file()`
 2. Iterates through all cells in all sheets

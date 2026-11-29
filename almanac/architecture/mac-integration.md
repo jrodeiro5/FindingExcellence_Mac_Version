@@ -100,7 +100,7 @@ The running application binds the Command key directly in `ExcelFinderApp` (`ui/
 - Cmd+Q — quit
 - Cmd+W — close window
 - Cmd+N — new search
-- Cmd+F — focus the search field
+- Cmd+F — focus the search field (bound but a no-op; see [UI Architecture](../architecture/ui-architecture))
 
 Cmd+M (minimize) and F1 (keyboard-shortcuts help) exist only in
 `KeyboardShortcutsManager` (`ui/keyboard_shortcuts.py`), another class that is

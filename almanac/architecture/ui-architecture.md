@@ -45,7 +45,8 @@ calls `setup_ui()`, `load_window_config()`, and `setup_mac_specific()`. The
 panel objects:
 
 - a "Search Configuration" frame with a search-paths entry (with a browse
-  button), a keywords entry, a case-sensitive checkbox, and a Search button
+  button), a keywords entry, a case-sensitive checkbox, a dead "Filename Only"
+  checkbox, and a Search button
 - a "Results" frame holding a `ttk.Treeview` (columns name/path/modified) with
   scrollbars and a status bar
 - a results context menu (Open File, Reveal in Finder, Copy Path, Export
@@ -55,6 +56,14 @@ panel objects:
 Treeview, converting absolute paths to a `~`-prefixed form on macOS. Window
 closing goes through `on_closing()`, which calls `save_window_config()` —
 persisting `window_geometry` and `case_sensitive` — before destroying the root.
+
+Two controls in that frame are dead: the "Filename Only" checkbox is created
+(`filename_only_var`, default `True`) but never read — `perform_search()` always
+runs the filename search regardless of its state — and Cmd+F is bound to
+`focus_search()`, which is a no-op: it compares `child.cget('textvariable')`
+(a variable name string) against `str(self.keywords_var)` (a repr of the
+`StringVar` object), which never matches, and its two-level widget walk never
+reaches the keywords entry nested inside the search frame.
 
 ## The Panel Classes (Defined but Not Wired In)
 
@@ -86,7 +95,7 @@ behaviors (see [Mac Integration](../architecture/mac-integration)):
 - **Native fonts**: SF Pro Display for the title label on macOS
 - **Window styling**: Native Mac window style via Tkinter calls (set in
   `main.py`, not in the UI layer)
-- **Keyboard shortcuts**: Command key bindings (Cmd+W, Cmd+Q, Cmd+N, Cmd+F)
+- **Keyboard shortcuts**: Command key bindings (Cmd+W, Cmd+Q, Cmd+N, Cmd+F) — Cmd+F is bound but no-op (see Inline UI Construction)
 - **Context menus**: Right-click (Button-2) support with Finder integration
 - **Retina display**: `main.py` sets scaling to 2.0 for Retina displays, then
   resets it to 1.0 — the effective scaling of the running window is 1.0

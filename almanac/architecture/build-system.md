@@ -69,13 +69,23 @@ The `build_resources/requirements.txt` [@requirements_txt] file specifies depend
 
 The `Makefile` [@Makefile] provides convenient build targets:
 
-- `make install` — Install dependencies and set up the project
+- `make install` — Install dependencies and set up the project (also the default target)
+- `make deps` — Install only dependencies
+- `make setup` — Run the setup script
 - `make run` — Run the application directly
+- `make dev` — Run with auto-reload (restarts on exit)
 - `make build` — Build the Mac application bundle
+- `make build-fast` — Quick PyInstaller build without full setup
 - `make clean` — Clean build artifacts
 - `make test` — Run basic tests
 - `make dmg` — Create a disk image (requires build)
-- `make package` — Create a distribution package
+- `make package` — Create a distribution package (`clean` + `build` + `dmg`, then bundles README/LICENSE into `dist-package/`)
+- `make check` — Check system requirements
+- `make dev-tools` — Install developer tools (`librsvg`, `imagemagick` via Homebrew)
+- `make dirs` — Create build output directories
+- `make tree` — Show project structure
+- `make version` — Show version info
+- `make help` — Show the target list
 
 ## Distribution
 

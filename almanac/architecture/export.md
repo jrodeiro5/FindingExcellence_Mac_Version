@@ -43,6 +43,10 @@ menu ("Export Results") in `ExcelFinderApp` (see [UI Architecture](../architectu
 Only `export_filename_results()` is wired into the running application;
 `export_content_results()` exists in the module but has no live caller.
 
+The export dialog in `ExcelFinderApp` offers both `.csv` and `.txt` file types,
+but `export_filename_results()` always writes CSV — a `.txt` selection produces
+a CSV-formatted file with a `.txt` extension.
+
 ## Key Files
 
 - `utils/export.py` [@utils_export_py] — `ExportManager` class
