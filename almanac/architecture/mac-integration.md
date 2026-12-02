@@ -95,12 +95,13 @@ The application handles Mac-specific paths:
 
 ## Keyboard Shortcuts
 
-The running application binds the Command key directly in `ExcelFinderApp` (`ui/main_window.py`) and `main.py`:
+The running application binds the Command key in two places:
 
-- Cmd+Q — quit
-- Cmd+W — close window
-- Cmd+N — new search
-- Cmd+F — focus the search field (bound but a no-op; see [UI Architecture](../architecture/ui-architecture))
+- `ExcelFinderApp` (`ui/main_window.py`): Cmd+Q (quit), Cmd+W (close window),
+  Cmd+N (new search), Cmd+F (focus the search field — bound but a no-op; see
+  [UI Architecture](../architecture/ui-architecture))
+- `main.py` (menu bar and direct bindings): Cmd+Q (quit), Cmd+N (new search),
+  Cmd+E (export results), Cmd+C (copy), Cmd+A (select all), Cmd+R (refresh)
 
 Cmd+M (minimize) and F1 (keyboard-shortcuts help) exist only in
 `KeyboardShortcutsManager` (`ui/keyboard_shortcuts.py`), another class that is

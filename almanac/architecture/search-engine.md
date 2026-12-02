@@ -52,7 +52,9 @@ The `search_by_filename()` method:
 
 1. Expands user paths (e.g., `~` → home directory)
 2. Walks directories recursively using `os.walk()`
-3. Filters out excluded directories (`.git`, `.svn`, `node_modules`, etc.)
+3. Filters out excluded directories — on macOS every dot-directory is dropped
+   (`dirs[:] = [d for d in dirs if not d.startswith('.') ...]`), plus
+   `.git`, `.svn`, `node_modules`, `.vscode`, and `.idea`
 4. Skips Mac system files (`.DS_Store`, `._*`, `__MACOSX`)
 5. Matches filenames against provided keywords (case-sensitive option)
 6. Filters by date range if specified

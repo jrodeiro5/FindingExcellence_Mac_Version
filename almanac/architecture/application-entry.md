@@ -41,7 +41,7 @@ The `setup_mac_environment()` function handles platform-specific initialization 
 ## Logging
 
 `setup_logging()` runs second in the initialization flow and writes logs to a
-Mac-specific location ([logging_setup.py](../../utils/logging_setup.py)) [@logging_setup_py]:
+Mac-specific location (`utils/logging_setup.py`) [@logging_setup_py]:
 
 ```
 ~/Library/Application Support/FindingExcellence/Logs/finding_excellence.log

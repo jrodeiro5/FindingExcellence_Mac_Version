@@ -92,8 +92,14 @@ The `Makefile` [@Makefile] provides convenient build targets:
 The build process creates:
 
 - `dist/FindingExcellence.app` — The application bundle
-- `FindingExcellence-Mac-v1.0.0.dmg` — Disk image (if `hdiutil` is available)
-- `dist-package/` — Distribution package with README and LICENSE
+- `FindingExcellence-Mac-v1.0.0.dmg` — Disk image created by `build.sh` (if
+  `hdiutil` is available)
+- `dist-package/` — Distribution package with README and LICENSE (via
+  `make package`)
+
+Note that `make dmg` is a separate target that creates
+`FindingExcellence-Mac.dmg` (without the version suffix) from `dist/`, while
+`build.sh` creates `FindingExcellence-Mac-v1.0.0.dmg` from the same bundle.
 
 ## Key Files
 

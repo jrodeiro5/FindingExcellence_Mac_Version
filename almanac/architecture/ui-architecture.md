@@ -95,7 +95,7 @@ behaviors (see [Mac Integration](../architecture/mac-integration)):
 - **Native fonts**: SF Pro Display for the title label on macOS
 - **Window styling**: Native Mac window style via Tkinter calls (set in
   `main.py`, not in the UI layer)
-- **Keyboard shortcuts**: Command key bindings (Cmd+W, Cmd+Q, Cmd+N, Cmd+F) — Cmd+F is bound but no-op (see Inline UI Construction)
+- **Keyboard shortcuts**: Command key bindings in `ExcelFinderApp` (Cmd+W, Cmd+Q, Cmd+N, Cmd+F) plus `main.py` (Cmd+Q, Cmd+N, Cmd+E, Cmd+C, Cmd+A, Cmd+R) — Cmd+F is bound but no-op (see Inline UI Construction)
 - **Context menus**: Right-click (Button-2) support with Finder integration
 - **Retina display**: `main.py` sets scaling to 2.0 for Retina displays, then
   resets it to 1.0 — the effective scaling of the running window is 1.0
