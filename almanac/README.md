@@ -44,8 +44,8 @@ system:
 - [Architecture Hub](architecture) — Reading order and how the pages below connect.
 - [Application Entry](architecture/application-entry) — How `main.py` initializes
   the application, handles Mac-specific environment setup, and launches the UI.
-- [UI Architecture](architecture/ui-architecture) — How the three-panel UI composes
-  and communicates through callbacks.
+- [UI Architecture](architecture/ui-architecture) — How `ExcelFinderApp` composes
+  the UI inline, and where the three defined-but-unwired panel classes fit.
 - [Search Engine](architecture/search-engine) — How `FileSearch`, `ContentSearch`,
   and `ExcelProcessor` coordinate to find files and search their contents.
 - [Mac Integration](architecture/mac-integration) — Platform detection, native

@@ -30,7 +30,7 @@ metadata, Finder integration, and platform-specific path handling.
 
 ## Info.plist Configuration
 
-The `build_resources/Info.plist` [@build_resources_info_plist] file in [@build_resources_info_plist] defines the application bundle metadata:
+The `build_resources/Info.plist` [@build_resources_info_plist] file defines the application bundle metadata:
 
 - **Bundle ID**: `com.findingexcellence.app`
 - **Version**: 1.0.0

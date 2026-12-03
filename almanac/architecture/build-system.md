@@ -31,7 +31,7 @@ The `build_resources/build.sh` [@build_sh] script automates the entire build pro
 
 1. **Environment check** — Verifies Python is available and warns if it is
    below 3.13 (the warning does not stop the build)
-2. **Dependency installation** — Installs required packages from `requirements.txt`
+2. **Dependency installation** — Installs required packages from `requirements.txt` if PyInstaller is missing
 3. **Icon generation** — Converts SVG to `.icns` format using `rsvg-convert` and `iconutil`
 4. **PyInstaller build** — Creates the application bundle using `FindingExcellence.spec`
 5. **Distribution** — Copies the bundle to the `dist/` directory

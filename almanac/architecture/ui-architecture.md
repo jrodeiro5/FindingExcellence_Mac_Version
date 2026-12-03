@@ -89,23 +89,12 @@ no fullscreen handling in the code.
 
 ## Mac-Specific UI Features
 
-The running application (`ExcelFinderApp`) implements several Mac-specific
-behaviors (see [Mac Integration](../architecture/mac-integration)):
-
-- **Native fonts**: SF Pro Display for the title label on macOS
-- **Window styling**: Native Mac window style via Tkinter calls (set in
-  `main.py`, not in the UI layer)
-- **Keyboard shortcuts**: Command key bindings in `ExcelFinderApp` (Cmd+W, Cmd+Q, Cmd+N, Cmd+F) plus `main.py` (Cmd+Q, Cmd+N, Cmd+E, Cmd+C, Cmd+A, Cmd+R) — Cmd+F is bound but no-op (see Inline UI Construction)
-- **Context menus**: Right-click (Button-2) support with Finder integration
-- **Retina display**: `main.py` sets scaling to 2.0 for Retina displays, then
-  resets it to 1.0 — the effective scaling of the running window is 1.0
-  (see [Application Entry](../architecture/application-entry))
-
-The unwired panel classes and dialogs add more Mac-specific behaviors that are
-not active in the running application:
-
-- **Native fonts**: SF Pro Text, SF Mono (panels and dialogs)
-- **Placeholder text**: Interactive placeholder text in input fields (panels)
+The running application and the unwired panels both use Mac-specific styling —
+native fonts, window attributes, Finder integration, and placeholder text —
+but those behaviors live in the platform layer, not in the UI composition. See
+[Mac Integration](../architecture/mac-integration) for the full list. The UI
+layer itself adds one Mac-specific touch: the title label uses SF Pro Display
+on macOS ([@ui_main_window_py]).
 
 ## Dialog System
 
