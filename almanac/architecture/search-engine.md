@@ -54,8 +54,11 @@ The `search_by_filename()` method:
 2. Walks directories recursively using `os.walk()`
 3. Filters out excluded directories — on macOS every dot-directory is dropped
    (`dirs[:] = [d for d in dirs if not d.startswith('.') ...]`), plus
-   `.git`, `.svn`, `node_modules`, `.vscode`, and `.idea`
-4. Skips Mac system files (`.DS_Store`, `._*`, `__MACOSX`)
+   `.git`, `.svn`, `node_modules`, `.vscode`, and `.idea`; Mac system names
+   (`.DS_Store`, `__MACOSX`, `.Trash`, `.fseventsd`, `.Spotlight-V100`,
+   `.VolumeIcon.icns`, `.com.apple.timemachine.donotpresent`, `.AppleDouble`,
+   `.LSOverride`, `Icon\r`, `._*`) are also dropped as directories
+4. Skips Mac system files (`.DS_Store`, `._*`)
 5. Matches filenames against provided keywords (case-sensitive option)
 6. Filters by date range if specified
 7. Returns tuples of (filename, full_path, modified_time)

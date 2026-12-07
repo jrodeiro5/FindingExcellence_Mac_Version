@@ -17,6 +17,12 @@ sources:
   - id: setup_py2app_py
     type: file
     path: setup_py2app.py
+  - id: install_executable_sh
+    type: file
+    path: install_executable.sh
+  - id: dev_setup_sh
+    type: file
+    path: dev-setup.sh
 ---
 
 
@@ -54,6 +60,20 @@ py2app — the `py2app>=0.28.0` dependency listed in [Requirements](#requirement
 It builds a `.app` bundle around `main.py` with the `resources/` data files,
 mirroring the structure PyInstaller produces. It is optional: `build.sh` uses
 PyInstaller, not this script.
+
+## Installer and Dev Setup
+
+Two scripts sit in front of the build:
+
+- `install_executable.sh` [@install_executable_sh] — the recommended end-user
+  install path (see the repo README). It checks the Python path (overridable via
+  the first argument), installs `requirements.txt`, checks for `iconutil` and
+  `rsvg-convert`, then invokes `build_resources/build.sh` with the resolved
+  `PYTHON_PATH`.
+- `dev-setup.sh` [@dev_setup_sh] — a quick development setup: creates a `venv/`,
+  installs `requirements.txt` into it, sets script permissions, and creates the
+  output directories.
+
 ## Requirements
 
 The `build_resources/requirements.txt` [@requirements_txt] file specifies dependencies:
@@ -108,3 +128,5 @@ Note that `make dmg` is a separate target that creates
 - `build_resources/requirements.txt` [@requirements_txt] — Python dependencies
 - `setup.py` [@setup_py] — Alternative setup script
 - `Makefile` [@Makefile] — Build automation
+- `install_executable.sh` [@install_executable_sh] — End-user installer (checks Python, installs deps, invokes `build.sh`)
+- `dev-setup.sh` [@dev_setup_sh] — Quick development setup (venv, deps, permissions, directories)
