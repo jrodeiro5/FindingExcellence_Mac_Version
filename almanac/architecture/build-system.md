@@ -23,6 +23,9 @@ sources:
   - id: dev_setup_sh
     type: file
     path: dev-setup.sh
+  - id: gitignore
+    type: file
+    path: .gitignore
 ---
 
 
@@ -45,9 +48,9 @@ The `build_resources/build.sh` [@build_sh] script automates the entire build pro
 
 > `build.sh` invokes `PyInstaller FindingExcellence.spec`, but that spec file is
 > not committed to the repository — `build_resources/` currently contains only
-> `Info.plist`, `build.sh`, and `requirements.txt`. The spec is absent from git
-> history and `build.sh` only names the file, so its contents are not
-> recoverable from committed evidence. The spec is expected to follow standard
+> `Info.plist`, `build.sh`, and `requirements.txt`. `.gitignore` ignores `*.spec`
+> [@gitignore], so the spec is intentionally untracked, absent from git history,
+> and its contents are not recoverable from committed evidence. The spec is expected to follow standard
 > PyInstaller fields — an application entry point (`main.py`, see
 > [Application Entry](../architecture/application-entry)), hidden imports for
 > core modules, data files and resources, and Mac-specific bundle settings — but
