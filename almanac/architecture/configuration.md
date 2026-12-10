@@ -57,7 +57,22 @@ Mac-specific defaults if none are configured:
 ## Recent Searches
 
 The `add_recent_search()` method maintains a list of the 10 most recent
-search terms, with the most recent at the front.
+search terms, with the most recent at the front. It is never called by the
+running application — the UI neither records nor reads recent searches.
+
+## What the Running App Actually Reads
+
+Only three of the default keys are read by the running application:
+
+- `window_geometry` and `case_sensitive` — loaded and saved by
+  `ExcelFinderApp.load_window_config()` / `save_window_config()`
+- `default_search_paths` — read by `get_search_paths()`, which seeds the
+  search-paths entry
+
+The rest of the defaults are never read: `last_search_keywords`,
+`recent_searches` (and `add_recent_search()`), `export_format`, `max_workers`
+(`ContentSearch` computes its own worker count), and `log_level` (`setup_logging()`
+hardcodes `logging.INFO`).
 
 ## Key Files
 

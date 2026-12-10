@@ -53,15 +53,25 @@ The `search_by_filename()` method:
 1. Expands user paths (e.g., `~` → home directory)
 2. Walks directories recursively using `os.walk()`
 3. Filters out excluded directories — on macOS every dot-directory is dropped
-   (`dirs[:] = [d for d in dirs if not d.startswith('.') ...]`), plus
-   `.git`, `.svn`, `node_modules`, `.vscode`, and `.idea`; Mac system names
-   (`.DS_Store`, `__MACOSX`, `.Trash`, `.fseventsd`, `.Spotlight-V100`,
-   `.VolumeIcon.icns`, `.com.apple.timemachine.donotpresent`, `.AppleDouble`,
-   `.LSOverride`, `Icon\r`, `._*`) are also dropped as directories
+   (`dirs[:] = [d for d in dirs if not d.startswith('.') ...]`), which already
+   subsumes `.git`, `.svn`, `.vscode`, and `.idea`; `node_modules` is the one
+   non-dot directory also excluded. Mac system names (`.DS_Store`, `__MACOSX`,
+   `.Trash`, `.fseventsd`, `.Spotlight-V100`, `.VolumeIcon.icns`,
+   `.com.apple.timemachine.donotpresent`, `.AppleDouble`, `.LSOverride`,
+   `Icon\r`) are also dropped as directories via substring matching
 4. Skips Mac system files (`.DS_Store`, `._*`)
-5. Matches filenames against provided keywords (case-sensitive option)
-6. Filters by date range if specified
-7. Returns tuples of (filename, full_path, modified_time)
+5. Drops files whose extension is not in `supported_extensions` (defaults to
+   `ExcelProcessor.SUPPORTED_EXTENSIONS` — `.xls`, `.xlsx`, `.xlsm`)
+6. Matches filenames against provided keywords (case-sensitive option)
+7. Filters by date range if specified
+8. Returns tuples of (filename, full_path, modified_time)
+
+Note on the exclusion list: `search_by_filename()` extends the caller's
+`exclude_keywords` list in place with the Mac system names (`exclude_keywords.extend(mac_exclusions)`),
+so a caller that reuses the list across calls accumulates stale entries. Also
+note that `._*` in that list is a glob pattern applied via substring matching,
+so it never matches a directory name — resource-fork files are dropped by the
+file-level `._*` check (step 4), not as directories.
 
 ### Cancellation
 
