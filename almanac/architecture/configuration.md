@@ -67,7 +67,8 @@ Only three of the default keys are read by the running application:
 - `window_geometry` and `case_sensitive` — loaded and saved by
   `ExcelFinderApp.load_window_config()` / `save_window_config()`
 - `default_search_paths` — read by `get_search_paths()`, which seeds the
-  search-paths entry
+  search-paths entry (see [UI Architecture](../architecture/ui-architecture))
+  and is consumed by the [Search Engine](../architecture/search-engine)
 
 The rest of the defaults are never read: `last_search_keywords`,
 `recent_searches` (and `add_recent_search()`), `export_format`, `max_workers`
