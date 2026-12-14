@@ -1,6 +1,6 @@
 ---
 title: Application Entry
-topics: [architecture, application]
+topics: [architecture]
 sources:
   - id: main_py
     type: file

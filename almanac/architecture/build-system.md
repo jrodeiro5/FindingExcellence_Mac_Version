@@ -1,6 +1,6 @@
 ---
 title: Build System
-topics: [architecture, build]
+topics: [architecture]
 sources:
   - id: build_sh
     type: file
@@ -26,6 +26,9 @@ sources:
   - id: gitignore
     type: file
     path: .gitignore
+  - id: test_installation_py
+    type: file
+    path: test_installation.py
 ---
 
 
@@ -110,6 +113,18 @@ The `Makefile` [@Makefile] provides convenient build targets:
 - `make version` — Show version info
 - `make help` — Show the target list
 
+## Verification
+
+Two verification paths exist and check different things. `make test` runs inline
+import checks (tkinter, pandas, openpyxl, tkcalendar, xlrd) — a quick sanity
+check that the dependencies import. `test_installation.py` [@test_installation_py]
+is a standalone runner (~300 lines) that goes further: it checks the Python
+version, macOS platform, Tkinter availability, required packages, core/UI/utils
+module imports, presence of required files, Mac-specific path handling, the
+configuration system, the Excel processor's supported extensions, and basic UI
+creation. It is the deeper end-to-end check. Neither path builds the bundle —
+they verify the install, not the artifact.
+
 ## Distribution
 
 The build process creates:
@@ -133,3 +148,4 @@ Note that `make dmg` is a separate target that creates
 - `Makefile` [@Makefile] — Build automation
 - `install_executable.sh` [@install_executable_sh] — End-user installer (checks Python, installs deps, invokes `build.sh`)
 - `dev-setup.sh` [@dev_setup_sh] — Quick development setup (venv, deps, permissions, directories)
+- `test_installation.py` [@test_installation_py] — Standalone verification runner (imports, file structure, Mac features, config, UI)

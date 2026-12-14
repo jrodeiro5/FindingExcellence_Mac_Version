@@ -1,6 +1,6 @@
 ---
 title: UI Architecture
-topics: [architecture, ui]
+topics: [architecture]
 sources:
   - id: ui_main_window_py
     type: file

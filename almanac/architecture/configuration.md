@@ -1,6 +1,6 @@
 ---
 title: Configuration
-topics: [architecture, persistence]
+topics: [architecture]
 sources:
   - id: core_config_manager_py
     type: file

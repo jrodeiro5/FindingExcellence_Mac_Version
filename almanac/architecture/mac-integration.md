@@ -1,6 +1,6 @@
 ---
 title: Mac Integration
-topics: [architecture, mac]
+topics: [architecture]
 sources:
   - id: build_resources_info_plist
     type: file

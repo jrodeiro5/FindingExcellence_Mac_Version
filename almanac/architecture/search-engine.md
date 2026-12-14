@@ -1,6 +1,6 @@
 ---
 title: Search Engine
-topics: [architecture, search]
+topics: [architecture]
 sources:
   - id: core_file_search_py
     type: file

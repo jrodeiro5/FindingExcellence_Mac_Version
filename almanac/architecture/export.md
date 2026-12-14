@@ -1,6 +1,6 @@
 ---
 title: Export
-topics: [architecture, export]
+topics: [architecture]
 sources:
   - id: utils_export_py
     type: file
