@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="FindingExcellence_Mac_Version">
-<title>FindingExcellence Mac — click the hit</title>
-<!-- cursor -->
-<polygon points="82,70 82,118 95,107 102,122 110,118 103,104 116,104" fill="#64748B"/>
-<!-- the hit -->
-<circle cx="118" cy="128" r="10" fill="#6EE7A8">
-<animate attributeName="r" values="10;13;10" dur="2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.65 0 0.35 1;0.65 0 0.35 1"/>
-</circle>
-<!-- lens + handle -->
-<circle cx="100" cy="105" r="56" fill="none" stroke="#475569" stroke-width="12"/>
-<line x1="141" y1="146" x2="187" y2="192" stroke="#6EE7A8" stroke-width="14" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" aria-label="FindingExcellence_Mac_Version" role="img" viewBox="0 0 240 240"><title>FindingExcellence Mac — click the hit</title><polygon fill="#64748B" points="82 70 82 118 95 107 102 122 110 118 103 104 116 104"/><circle cx="118" cy="128" r="10" fill="#6EE7A8"><animate attributeName="r" calcMode="spline" dur="2s" keySplines="0.65 0 0.35 1;0.65 0 0.35 1" keyTimes="0;.5;1" repeatCount="indefinite" values="10;13;10"/></circle><circle cx="100" cy="105" r="56" fill="none" stroke="#475569" stroke-width="12"/><line x1="141" x2="187" y1="146" y2="192" stroke="#6EE7A8" stroke-linecap="round" stroke-width="14"/></svg>
